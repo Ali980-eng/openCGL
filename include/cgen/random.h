@@ -1,6 +1,3 @@
-#ifndef OPENCF___CFROST___CGEN___RANDOM_H
-#define OPENCF___CFROST___CGEN___RANDOM_H
-
 /**
  * @file random.h
  * @brief random struct and related functions for simple random number generation.
@@ -13,31 +10,8 @@
  * @date 2024-06
  */
 
-#if defined(OPENCF_FOR_GNU)
-
-    typedef struct ocf_random
-    {
-        int core;
-        double state;
-    }
-    ocf_random;
-
-    void ocf_random_set_core(ocf_random *self, int core)
-    {
-        self->core = core;
-        self->state = (double)(core / (core >> 2));
-    }
-
-    void ocf_random_update_core(ocf_random *self)
-    {
-        self->core = (self->core * 1103515245 + 12345) & 0x7fffffff;
-        self->state = (double)self->core / 0x7fffffff;
-    }
-
-    // void update_state();
-
-#else
-
+#ifndef OPENCGL___RANDOM_H
+#define OPENCGL___RANDOM_H
     typedef struct crandom
     {
         int core;
@@ -59,6 +33,4 @@
 
     // void update_state();
 
-#endif
-
-#endif // OPENCF___CFROST___CGEN___RANDOM_H
+#endif // OPENCGL___RANDOM_H

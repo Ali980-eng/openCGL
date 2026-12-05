@@ -1,5 +1,5 @@
-#ifndef OPENCF___CFROST___CGEN___TERNARY_H
-#define OPENCF___CFROST___CGEN___TERNARY_H
+#ifndef OPENCGL___TERNARY_H
+#define OPENCGL___TERNARY_H
 
 #include "ternary/B27.h"
 #include "ternary/tirt.h"
@@ -9,4 +9,4 @@
 #include "ternary/utirt.h"
 #include "ternary/utyrt.h"
 
-#endif // OPENCF___CFROST___CGEN___TERNARY_H
+#endif // OPENCGL___TERNARY_H

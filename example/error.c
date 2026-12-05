@@ -1,4 +1,4 @@
-#include "cfrost/cgen/error.h"
+#include "cgen/error.h"
 #include "cfrost/structure.h"
 #include <stdio.h>
 #include <string.h>

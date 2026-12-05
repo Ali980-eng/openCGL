@@ -12,71 +12,8 @@
 #include <stdlib.h>
 #include "dynamic.h"
 
-#ifndef OPENCF___CFROST___CGEN___DDT_STACK_H
-#define OPENCF___CFROST___CGEN___DDT_STACK_H
-
-#if defined(OPENCF_FOR_GNU)
-    
-    typedef struct ocf_stack
-    {
-        size_t size;
-        size_t capacity;
-        ocf_dynamic *data;
-    }
-    ocf_stack;
-
-    static inline void ocf_stack_init(ocf_stack *stack)
-    {
-        stack->size = 0;
-        stack->capacity = 4;
-        stack->data = (ocf_dynamic *)malloc(stack->capacity * sizeof(ocf_dynamic));
-    }
-
-    static inline void ocf_stack_free(ocf_stack *stack)
-    {
-        free(stack->data);
-        stack->data = NULL;
-        stack->size = 0;
-        stack->capacity = 0;
-    }
-
-    static inline void ocf_stack_push(ocf_stack *stack, ocf_dynamic value)
-    {
-        if (stack->size >= stack->capacity)
-        {
-            stack->capacity *= 2;
-            stack->data = (ocf_dynamic *)realloc(stack->data, stack->capacity * sizeof(ocf_dynamic));
-        }
-        stack->data[stack->size++] = value;
-    }
-
-    static inline ocf_dynamic ocf_stack_pop(ocf_stack *stack)
-    {
-        if (stack->size == 0)
-            return (ocf_dynamic){}; // Stack is empty, return default value
-
-        return stack->data[--stack->size];
-    }
-
-    static inline ocf_dynamic ocf_stack_peek(ocf_stack *stack)
-    {
-        if (stack->size == 0)
-            return (ocf_dynamic){}; // Stack is empty, return default value
-
-        return stack->data[stack->size - 1];
-    }
-
-    static inline size_t ocf_stack_size(ocf_stack *stack)
-    {
-        return stack->size;
-    }
-
-    static inline size_t ocf_stack_capacity(ocf_stack *stack)
-    {
-        return stack->capacity;
-    }
-#else
-
+#ifndef OPENCGL___DDT_STACK_H
+#define OPENCGL___DDT_STACK_H
     typedef struct cstack
     {
         size_t size;
@@ -113,7 +50,7 @@
     static inline cdynamic cstack_pop(cstack *stack)
     {
         if (stack->size == 0)
-            return (cdynamic){}; // Stack is empty, return default value
+            return cdynamic{}; // Stack is empty, return default value
 
         return stack->data[--stack->size];
     }
@@ -121,7 +58,7 @@
     static inline cdynamic cstack_peek(cstack *stack)
     {
         if (stack->size == 0)
-            return (cdynamic){}; // Stack is empty, return default value
+            return cdynamic{}; // Stack is empty, return default value
 
         return stack->data[stack->size - 1];
     }
@@ -136,6 +73,4 @@
         return stack->capacity;
     }
 
-#endif
-
-#endif // OPENCF___CFROST___CGEN___DDT_STACK_H
+#endif // OPENCGL___DDT_STACK_H

@@ -1,7 +1,8 @@
 #include "string.h"
+#include <stdio.h>
 
-#ifndef OPENCF___CFROST___CGEN___WARNING_H
-#define OPENCF___CFROST___CGEN___WARNING_H
+#ifndef OPENCGL___WARNING_H
+#define OPENCGL___WARNING_H
 
 #if defined(OPENCF_FOR_GNU)
 
@@ -50,7 +51,7 @@
         ocf_warning w;
         w.name = "Wrong Indexing";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -62,7 +63,7 @@
         ocf_warning w;
         w.name = "Wrong declaration";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -74,7 +75,7 @@
         ocf_warning w;
         w.name = "Wrong Construction";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -86,7 +87,7 @@
         ocf_warning w;
         w.name = "Bad Input";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -98,7 +99,7 @@
         ocf_warning w;
         w.name = "Undefined Behavior";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -110,7 +111,7 @@
         ocf_warning w;
         w.name = "Invalid Argument";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -122,7 +123,7 @@
         ocf_warning w;
         w.name = "Out Of Range";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -134,7 +135,7 @@
         ocf_warning w;
         w.name = "Internal Problem";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = ocf_warning_counter;
@@ -196,7 +197,7 @@
         cwarning w;
         w.name = "Wrong Indexing";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -208,7 +209,7 @@
         cwarning w;
         w.name = "Wrong declaration";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -220,7 +221,7 @@
         cwarning w;
         w.name = "Wrong Construction";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -232,7 +233,7 @@
         cwarning w;
         w.name = "Bad Input";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -244,7 +245,7 @@
         cwarning w;
         w.name = "Undefined Behavior";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -256,7 +257,7 @@
         cwarning w;
         w.name = "Invalid Argument";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -268,7 +269,7 @@
         cwarning w;
         w.name = "Out Of Range";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -280,7 +281,7 @@
         cwarning w;
         w.name = "Internal Problem";
         w.description = description;
-        w.file = __FILE_NAME__;
+        w.file = __FILE__;
         w.time = __TIME__;
         w.line = __LINE__;
         w.number = cwarningCounter;
@@ -297,4 +298,4 @@
 
 #endif
 
-#endif // OPENCF___CFROST___CGEN___WARNING_H
+#endif // OPENCGL___WARNING_H

@@ -1,5 +1,5 @@
-#include "cfrost.h"
-#include "cfrost/cgen/warning.h"
+#include "cformat.h"
+#include "cgen/warning.h"
 
 TEST_MAIN(cgen: warning);
 

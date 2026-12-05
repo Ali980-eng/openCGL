@@ -1,5 +1,5 @@
-#include "cfrost.h"
-#include "cfrost/cgen/ternary.h"
+#include "cformat.h"
+#include "cgen/ternary.h"
 
 TEST_MAIN(cgen: ternary);
 

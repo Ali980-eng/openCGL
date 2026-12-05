@@ -1,5 +1,5 @@
-#include "cfrost.h"
-#include "cfrost/cgen/error.h"
+#include "cformat.h"
+#include "cgen/error.h"
 
 TEST_MAIN(cgen: error);
 

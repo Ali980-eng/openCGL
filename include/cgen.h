@@ -13,10 +13,10 @@
  */
 
 
-#ifndef OPENCF___CFROST___CGEN_H
-#define OPENCF___CFROST___CGEN_H
+#ifndef OPENCGL_H
+#define OPENCGL_H
 
-#include "structure.h"
+#include "cformat/structure.h"
 
 #include "cgen/IOUtilitys.h"
 #include "cgen/UnitTest.h"
@@ -481,4 +481,4 @@
 
 #endif
 
-#endif // OPENCF___CFROST___CGEN_H
+#endif // OPENCGL_H

@@ -28,138 +28,9 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#ifndef OPENCF___CFROST___CGEN___BITUTILITYS_SET_BIT_H
-#define OPENCF___CFROST___CGEN___BITUTILITYS_SET_BIT_H
+#ifndef OPENCGL___BITUTILITYS_SET_BIT_H
+#define OPENCGL___BITUTILITYS_SET_BIT_H
 
-#if defined(OPENCF_FOR_GNU)
-    /// @brief Set bit at specified position to 1 in 8-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-7)
-    /// @return Modified value with bit set
-    static inline uint8_t ocf_set_u8bit(uint8_t num, uint8_t position) {
-        if (position > 7) {
-            printf("OutOfRange Error: position must be 0-7\n");
-            return num;
-        }
-        return num | (1 << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in 16-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-15)
-    /// @return Modified value with bit set
-    static inline uint16_t ocf_set_u16bit(uint16_t num, uint8_t position) {
-        if(position > 15) {
-            printf("OutOfRange Error: position must be 0-15\n");
-            return num;
-        }
-        return num | (1U << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in 32-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-31)
-    /// @return Modified value with bit set
-    static inline uint32_t ocf_set_u32bit(uint32_t num, uint8_t position) {
-        if(position > 31) {
-            printf("outOfRange Error: position must be 0-31\n");
-            return num;
-        }
-        return num | (1UL << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in 64-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-63)
-    /// @return Modified value with bit set
-    static inline uint64_t ocf_set_u64bit(uint64_t num, uint8_t position) {
-        if(position > 63) {
-            printf("outOfRange Error: position must be 0-63\n");
-            return num;
-        }
-        return num | (1ULL << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in signed 8-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-7)
-    /// @return Modified value with bit set
-    static inline int8_t ocf_set_8bit(int8_t num, uint8_t position) {
-        if (position > 7) {
-            printf("OutOfRange Error: position must be 0-7\n");
-            return num;
-        }
-        return num | (1 << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in signed 16-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-15)
-    /// @return Modified value with bit set
-    static inline int16_t ocf_set_16bit(int16_t num, uint8_t position) {
-        if(position > 15) {
-            printf("OutOfRange Error: position must be 0-15\n");
-            return num;
-        }
-        return num | (1 << (position & 0xF));
-    }
-
-    /// @brief Set bit at specified position to 1 in signed 32-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-31)
-    /// @return Modified value with bit set
-    static inline int32_t ocf_set_32bit(int32_t num, uint8_t position) {
-        if(position > 31) {
-            printf("outOfRange Error: position must be 0-31\n");
-            return num;
-        }
-        return num | (1L << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in signed 64-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-63)
-    /// @return Modified value with bit set
-    static inline int64_t ocf_set_64bit(int64_t num, uint8_t position) {
-        if(position > 63) {
-            printf("outOfRange Error: position must be 0-63\n");
-            return num;
-        }
-        return num | (1LL << position);
-    }
-
-    /// @brief Set bit at specified position to 1 in character
-    /// @param c The character to modify
-    /// @param position Bit position (0-7)
-    /// @return Modified character with bit set
-    static inline char ocf_set_char_bit(char c, uint8_t position) {
-        return (char)ocf_set_u8bit((uint8_t)c, position);
-    }
-
-    /// @brief Set bit at specified position to 1 in short integer
-    /// @param num The value to modify
-    /// @param position Bit position (0-15)
-    /// @return Modified value with bit set
-    static inline short ocf_set_short_bit(short num, uint8_t position) {
-        return (short)ocf_set_16bit((int16_t)num, position);
-    }
-
-    /// @brief Set bit at specified position to 1 in integer
-    /// @param num The value to modify
-    /// @param position Bit position (0-31)
-    /// @return Modified value with bit set
-    static inline int ocf_set_int_bit(int num, uint8_t position) {
-        return (int)ocf_set_32bit((int32_t)num, position);
-    }
-
-    /// @brief Set bit at specified position to 1 in long integer
-    /// @param num The value to modify
-    /// @param position Bit position (0-63)
-    /// @return Modified value with bit set
-    static inline long ocf_set_long_bit(long num, uint8_t position) {
-        return (long)ocf_set_64bit((int64_t)num, position);
-    }
-#else
     /// @brief Set bit at specified position to 1 in 8-bit number
     /// @param num The value to modify
     /// @param position Bit position (0-7)
@@ -287,6 +158,5 @@
     static inline long set_long_bit(long num, uint8_t position) {
         return (long)set_64bit((int64_t)num, position);
     }
-#endif
 
 #endif // METACORE___CGEN___BITUTILITYS_SET_BIT_H

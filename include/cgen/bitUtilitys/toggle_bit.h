@@ -28,138 +28,9 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#ifndef OPENCF___CFROST___CGEN___BITUTILITYS_TOGGLE_BIT_H
-#define OPENCF___CFROST___CGEN___BITUTILITYS_TOGGLE_BIT_H
+#ifndef OPENCGL___BITUTILITYS_TOGGLE_BIT_H
+#define OPENCGL___BITUTILITYS_TOGGLE_BIT_H
 
-#if defined(OPENCF_FOR_GNU)
-    /// @brief Toggle (flip) bit at specified position in 8-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-7)
-    /// @return Modified value with bit toggled
-    static inline uint8_t ocf_toggle_u8bit(uint8_t num, uint8_t position) {
-        if (position > 7) {
-            printf("Error: position must be 0-7\n");
-            return num;
-        }
-        return num ^ (1 << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in 16-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-15)
-    /// @return Modified value with bit toggled
-    static inline uint16_t ocf_toggle_u16bit(uint16_t num, uint8_t position) {
-        if (position > 15) {
-            printf("Error: position must be 0-15\n");
-            return num;
-        }
-        return num ^ (1U << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in 32-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-31)
-    /// @return Modified value with bit toggled
-    static inline uint32_t ocf_toggle_u32bit(uint32_t num, uint8_t position) {
-        if (position > 31) {
-            printf("Error: position must be 0-31\n");
-            return num;
-        }
-        return num ^ (1UL << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in 64-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-63)
-    /// @return Modified value with bit toggled
-    static inline uint64_t ocf_toggle_u64bit(uint64_t num, uint8_t position) {
-        if (position > 63) {
-            printf("Error: position must be 0-63\n");
-            return num;
-        }
-        return num ^ (1ULL << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in signed 8-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-7)
-    /// @return Modified value with bit toggled
-    static inline int8_t ocf_toggle_8bit(int8_t num, uint8_t position) {
-        if (position > 7) {
-            printf("Error: position must be 0-7\n");
-            return num;
-        }
-        return num ^ (1 << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in signed 16-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-15)
-    /// @return Modified value with bit toggled
-    static inline int16_t ocf_toggle_16bit(int16_t num, uint8_t position) {
-        if (position > 15) {
-            printf("Error: position must be 0-15\n");
-            return num;
-        }
-        return num ^ (1 << (position & 0xF));
-    }
-
-    /// @brief Toggle (flip) bit at specified position in signed 32-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-31)
-    /// @return Modified value with bit toggled
-    static inline int32_t ocf_toggle_32bit(int32_t num, uint8_t position) {
-        if (position > 31) {
-            printf("Error: position must be 0-31\n");
-            return num;
-        }
-        return num ^ (1L << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in signed 64-bit number
-    /// @param num The value to modify
-    /// @param position Bit position (0-63)
-    /// @return Modified value with bit toggled
-    static inline int64_t ocf_toggle_64bit(int64_t num, uint8_t position) {
-        if (position > 63) {
-            printf("Error: position must be 0-63\n");
-            return num;
-        }
-        return num ^ (1LL << position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in character
-    /// @param c The character to modify
-    /// @param position Bit position (0-7)
-    /// @return Modified character with bit toggled
-    static inline char ocf_toggle_char_bit(char c, uint8_t position) {
-        return (char)ocf_toggle_u8bit((uint8_t)c, position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in short integer
-    /// @param num The value to modify
-    /// @param position Bit position (0-15)
-    /// @return Modified value with bit toggled
-    static inline short ocf_toggle_short_bit(short num, uint8_t position) {
-        return (short)ocf_toggle_16bit((int16_t)num, position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in integer
-    /// @param num The value to modify
-    /// @param position Bit position (0-31)
-    /// @return Modified value with bit toggled
-    static inline int ocf_toggle_int_bit(int num, uint8_t position) {
-        return (int)ocf_toggle_32bit((int32_t)num, position);
-    }
-
-    /// @brief Toggle (flip) bit at specified position in long integer
-    /// @param num The value to modify
-    /// @param position Bit position (0-63)
-    /// @return Modified value with bit toggled
-    static inline long ocf_toggle_long_bit(long num, uint8_t position) {
-        return (long)ocf_toggle_64bit((int64_t)num, position);
-    }
-#else
     /// @brief Toggle (flip) bit at specified position in 8-bit number
     /// @param num The value to modify
     /// @param position Bit position (0-7)
@@ -287,6 +158,5 @@
     static inline long toggle_long_bit(long num, uint8_t position) {
         return (long)toggle_64bit((int64_t)num, position);
     }
-#endif
 
 #endif // METACORE___CGEN___BITUTILITYS_TOGGLE_BIT_H

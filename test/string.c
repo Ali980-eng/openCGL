@@ -1,5 +1,5 @@
-#include "cfrost.h"
-#include "cfrost/cgen/string.h"
+#include "cformat.h"
+#include "cgen/string.h"
 
 TEST_MAIN(cgen: string);
 

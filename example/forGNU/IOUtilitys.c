@@ -1,6 +1,6 @@
 #define OPENCF_FOR_GNU
 
-#include "cfrost/cgen/IOUtilitys.h"
+#include "cgen/IOUtilitys.h"
 #include "cfrost/structure.h"
 #include <stdio.h>
 #include <string.h>
