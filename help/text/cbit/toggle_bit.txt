@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/toggle_bit.h
+﻿clite/cbit/toggle_bit.h
     This header file provides functions to toggle (flip) bits in various integer types.
     Functions:
         Toggle Bit at Specified Position in Various Integer Types

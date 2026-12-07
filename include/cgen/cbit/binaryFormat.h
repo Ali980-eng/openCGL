@@ -36,8 +36,8 @@
 #include "get_bit.h"
 #include <stdlib.h>
 
-#ifndef OPENCGL___BITUTILITYS_BINARYFORMAT_H
-#define OPENCGL___BITUTILITYS_BINARYFORMAT_H
+#ifndef OPENCGL___cbit_BINARYFORMAT_H
+#define OPENCGL___cbit_BINARYFORMAT_H
 
     /**
      * @brief Converts a boolean value to its character representation ('0' or '1').
@@ -360,4 +360,4 @@
         if(pnl) printf("%c", '\n');
     }
 
-#endif // OPENCGL___BITUTILITYS_BINARYFORMAT_H
+#endif // OPENCGL___cbit_BINARYFORMAT_H

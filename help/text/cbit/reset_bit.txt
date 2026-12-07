@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/reset_bit.h
+﻿clite/cbit/reset_bit.h
     Overview
         The reset_bit.h file provides a set of functions to reset (clear to 0) bits at specified positions in various integer types.
         This includes 8-bit, 16-bit, 32-bit, and 64-bit signed and unsigned integers.

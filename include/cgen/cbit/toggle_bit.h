@@ -28,8 +28,8 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#ifndef OPENCGL___BITUTILITYS_TOGGLE_BIT_H
-#define OPENCGL___BITUTILITYS_TOGGLE_BIT_H
+#ifndef OPENCGL___cbit_TOGGLE_BIT_H
+#define OPENCGL___cbit_TOGGLE_BIT_H
 
     /// @brief Toggle (flip) bit at specified position in 8-bit number
     /// @param num The value to modify
@@ -159,4 +159,4 @@
         return (long)toggle_64bit((int64_t)num, position);
     }
 
-#endif // METACORE___CGEN___BITUTILITYS_TOGGLE_BIT_H
+#endif // METACORE___CGEN___cbit_TOGGLE_BIT_H

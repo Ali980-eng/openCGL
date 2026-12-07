@@ -36,8 +36,8 @@
 #include "reset_bit.h"
 #include "set_bit.h"
 
-#ifndef OPENCGL___BITUTILITYS_CBOOL_8_H
-#define OPENCGL___BITUTILITYS_CBOOL_8_H
+#ifndef OPENCGL___cbit_CBOOL_8_H
+#define OPENCGL___cbit_CBOOL_8_H
 
     /// @brief A structure representing an 8-bit cbool_8 value that can store multiple cbool_8 states
     /// @details This structure encapsulates an 8-bit unsigned integer (uint8_t) to store multiple
@@ -103,4 +103,4 @@
         return (current.value == (uint8_t)0) ? true : false;
     }
 
-#endif // OPENCGL___BITUTILITYS_CBOOL_8_H
+#endif // OPENCGL___cbit_CBOOL_8_H

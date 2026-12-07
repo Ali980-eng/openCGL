@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/binaryFormat.h
+﻿clite/cbit/binaryFormat.h
     This header file provides functions to convert various integer types to their binary string representation.
     Functions
     bool2char()

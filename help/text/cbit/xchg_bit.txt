@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/xchg_bit.h
+﻿clite/cbit/xchg_bit.h
     Bit exchange operations for integers of various sizes.
     This header file provides functions to exchange (swap) two bit positions in 8-bit, 16-bit, 32-bit, and 64-bit integers, both signed and unsigned variants.
     The exchange operation swaps the bits at two specified positions only if they differ.

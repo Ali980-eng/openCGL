@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="logo.jpg" alt="openCGL logo" width="420">
-</p>
+![openCGL logo](logo.jpg)
 
 <h1 align="center">openCGL</h1>
 
@@ -77,7 +75,7 @@ For source files that are not intended to use the GNU variant, do not define `OP
 The bit-utility header provides typed helpers for setting, resetting, retrieving, toggling, and exchanging bits.
 
 ```c
-#include "cgen/bitUtilitys.h"
+#include "cgen/cbit.h"
 #include <stdint.h>
 #include <stdio.h>
 

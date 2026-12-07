@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/boolean.h
+﻿clite/cbit/boolean.h
 	Overview
 		This is a compact boolean container designed to efficiently manage multiple boolean values in a single byte.
 		It provides a set of functions for setting and retrieving boolean values at specific positions, as creating an empty structure.

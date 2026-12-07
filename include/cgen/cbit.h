@@ -1,14 +1,14 @@
-#include "bitUtilitys/count_bit.h"
-#include "bitUtilitys/get_bit.h"
-#include "bitUtilitys/reset_bit.h"
-#include "bitUtilitys/set_bit.h"
-#include "bitUtilitys/toggle_bit.h"
-#include "bitUtilitys/boolean.h"
-#include "bitUtilitys/xchg_bit.h"
-#include "bitUtilitys/binaryFormat.h"
+#include "cbit/count_bit.h"
+#include "cbit/get_bit.h"
+#include "cbit/reset_bit.h"
+#include "cbit/set_bit.h"
+#include "cbit/toggle_bit.h"
+#include "cbit/boolean.h"
+#include "cbit/xchg_bit.h"
+#include "cbit/binaryFormat.h"
 
-#ifndef OPENCGL___BITUTILITYS_H
-#define OPENCGL___BITUTILITYS_H
+#ifndef OPENCGL___CBIT_H
+#define OPENCGL___CBIT_H
 
     #define binary2string(value) _Generic((value), \
         int8_t: bit8_str(value),                   \
@@ -92,4 +92,4 @@
         int32_t: xchg_32bit(value, pos1, pos2),           \
         int64_t: xchg_64bit(value, pos1, pos2))
 
-#endif // OPENCGL___BITUTILITYS_H
+#endif // OPENCGL___CBIT_H

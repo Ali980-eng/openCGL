@@ -22,7 +22,7 @@
 #include "cgen/UnitTest.h"
 #include "cgen/warning.h"
 #include "cgen/error.h"
-#include "cgen/bitUtilitys.h"
+#include "cgen/cbit.h"
 #include "cgen/ternary.h"
 #include "cgen/string.h"
 #include "cgen/random.h"

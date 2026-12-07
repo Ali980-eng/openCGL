@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/set_bit.h
+﻿clite/cbit/set_bit.h
     This header file provides functions to set bits in various integer types.
     Functions:
         Set Bit at Specified Position to 1 in Various Integer Types

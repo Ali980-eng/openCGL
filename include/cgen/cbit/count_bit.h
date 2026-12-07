@@ -30,8 +30,8 @@
 
 #include "get_bit.h"
 
-#ifndef OPENCGL___BITUTILITYS_COUNT_BIT_H
-#define OPENCGL___BITUTILITYS_COUNT_BIT_H
+#ifndef OPENCGL___cbit_COUNT_BIT_H
+#define OPENCGL___cbit_COUNT_BIT_H
 
     /// @brief Count set (1) or unset (0) bits in an 8-bit value
     /// @param num The value to analyze
@@ -149,4 +149,4 @@
         return count_u64bit((uint64_t)num, ones);
     }
 
-#endif // OPENCGL___BITUTILITYS_COUNT_BIT_H
+#endif // OPENCGL___cbit_COUNT_BIT_H

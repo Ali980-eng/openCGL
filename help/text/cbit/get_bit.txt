@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/get_bit.h
+﻿clite/cbit/get_bit.h
     Overview
         This header provides a comprehensive set of functions for reading or retrieving the value of individual bits at specified positions from various integer types.
         It supports both signed and unsigned integer types ranging from 8-bit to 64-bit, as well as convenience wrappers for common types like char, short, int, and long.

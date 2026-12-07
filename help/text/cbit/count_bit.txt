@@ -1,4 +1,4 @@
-﻿clite/bitUtilitys/count_bit.h
+﻿clite/cbit/count_bit.h
 	This file provides functions to count set (1) or unset (0) bits in various integer types.
 	Functions
 		count_u8bit(uint8_t num, bool ones) Counts bits in an 8-bit value.

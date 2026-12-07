@@ -1,9 +1,9 @@
-#include "cgen/bitUtilitys.h"
+#include "cgen/cbit.h"
 #include "cformat.h"
 
 /**
- * @file bitUtilitys.c
- * @brief Comprehensive test suite for bitUtilitys library
+ * @file cbit.c
+ * @brief Comprehensive test suite for cbit library
  * @details Tests all bit manipulation operations:
  *          - get_*bit() - retrieve bit values
  *          - set_*bit() - set bits to 1
@@ -14,7 +14,7 @@
  *          Covers uint8, int8, uint16, int16, uint32, int32, uint64, int64
  */
 
-TEST_MAIN(cgen: bitUtilitys);
+TEST_MAIN(cgen: cbit);
 
   // ==================== 8-BIT UNSIGNED INTEGER TESTS ====================
   // Testing: get_u8bit, set_u8bit, reset_u8bit, toggle_u8bit, xchg_u8bit, count_u8bit

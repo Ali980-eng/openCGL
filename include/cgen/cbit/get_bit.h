@@ -39,8 +39,8 @@
 #include <stdio.h>
 #include <stdbool.h>
 
-#ifndef OPENCGL___BITUTILITYS_GET_BIT_H
-#define OPENCGL___BITUTILITYS_GET_BIT_H
+#ifndef OPENCGL___cbit_GET_BIT_H
+#define OPENCGL___cbit_GET_BIT_H
 
     /// @brief Get bit value at specified position from 8-bit number
     /// @param num The value to read
@@ -170,4 +170,4 @@
         return get_64bit((int64_t)num, position);
     }
 
-#endif // OPENCGL___BITUTILITYS_GET_BIT_H
+#endif // OPENCGL___cbit_GET_BIT_H

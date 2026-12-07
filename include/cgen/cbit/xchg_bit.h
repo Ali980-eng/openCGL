@@ -28,8 +28,8 @@
 #include "set_bit.h"
 #include "reset_bit.h"
 
-#ifndef OPENCGL___BITUTILITYS_XCHG_BIT_H
-#define OPENCGL___BITUTILITYS_XCHG_BIT_H
+#ifndef OPENCGL___cbit_XCHG_BIT_H
+#define OPENCGL___cbit_XCHG_BIT_H
 
     /// @brief Exchange (swap) two bit positions in an 8-bit unsigned integer
     /// @details Swaps the bits at positions pos1 and pos2. If both bits have the same value,
@@ -181,4 +181,4 @@
         return (int64_t)xchg_u64bit((uint64_t) value, pos1, pos2);
     }
 
-#endif // METACORE___CGEN___BITUTILITYS_XCHG_BIT_H
+#endif // METACORE___CGEN___cbit_XCHG_BIT_H
