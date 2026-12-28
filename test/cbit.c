@@ -1,5 +1,5 @@
+#include "cformat/test.h"
 #include "cgen/cbit.h"
-#include "cformat.h"
 
 /**
  * @file cbit.c
@@ -14,7 +14,7 @@
  *          Covers uint8, int8, uint16, int16, uint32, int32, uint64, int64
  */
 
-TEST_MAIN(cgen: cbit);
+TEST_MAIN(cgen_cbit);
 
   // ==================== 8-BIT UNSIGNED INTEGER TESTS ====================
   // Testing: get_u8bit, set_u8bit, reset_u8bit, toggle_u8bit, xchg_u8bit, count_u8bit
@@ -231,25 +231,25 @@ TEST_MAIN(cgen: cbit);
   TEST_EQU(get_64bit(value_19, 62), true);    // bit 62 should be set
   
   int64_t value_20 = -256;                 // Two's complement representation
-  TEST_EQU(get_64bit(value_20, 8), false);    // bit 8 should be 0
+  TEST_EQU(get_64bit(value_20, 8), true);     // bit 8 is set in -256
   
   value_20 = toggle_64bit(value_20, 32);
-  TEST_EQU(get_64bit(value_20, 32), true);    // bit 32 should be toggled
+  TEST_EQU(get_64bit(value_20, 32), false);   // bit 32 was set and is toggled off
 
   // generic tests for get_bit, set_bit, reset_bit, toggle_bit, xchg_bit using all values before
 
-  TEST_EQU(get_bit(value_1, 3), true);    // bit 3 should still be 1
-  TEST_EQU(get_bit(value_1, 2), false);   // bit 2 should be 0
-  value_1 = set_bit(value_1, 2); // value_1: 1000-1101
-  TEST_EQU(get_bit(value_1, 2), true); // bit 2 should now be 1
-  value_1 = reset_bit(value_1, 3); // value_1: 1000-0101
-  TEST_EQU(get_bit(value_1, 3), false); // bit 3 should now be 0
-  value_1 = toggle_bit(value_1, 0); // value_1: 1000-0100
-  TEST_EQU(get_bit(value_1, 0), false); // bit 0 should now be 0
-  value_1 = xchg_bit(value_1, 7, 0); // value_1: 0000-0100
-  TEST_EQU(get_bit(value_1, 7), false); // bit 7 should now be 0
-  TEST_EQU(get_bit(value_1, 0), false); // bit 0 should still be 0
-  TEST_EQU(count_bit(value_1, true), 1); // value_1 should have 1 set bit
-  TEST_EQU(count_bit(value_1, false), 7); // value_1 should have 7 unset bits
+  TEST_EQU(get_u8bit(value_1, 3), true);    // bit 3 should still be 1
+  TEST_EQU(get_u8bit(value_1, 2), false);   // bit 2 should be 0
+  value_1 = set_u8bit(value_1, 2); // value_1: 1000-1101
+  TEST_EQU(get_u8bit(value_1, 2), true); // bit 2 should now be 1
+  value_1 = reset_u8bit(value_1, 3); // value_1: 1000-0101
+  TEST_EQU(get_u8bit(value_1, 3), false); // bit 3 should now be 0
+  value_1 = toggle_u8bit(value_1, 0); // value_1: 1000-0100
+  TEST_EQU(get_u8bit(value_1, 0), false); // bit 0 should now be 0
+  value_1 = xchg_u8bit(value_1, 7, 0); // value_1: 0000-0100
+  TEST_EQU(get_u8bit(value_1, 7), false); // bit 7 should now be 0
+  TEST_EQU(get_u8bit(value_1, 0), true); // the exchange moves bit 7 into bit 0
+  TEST_EQU(count_u8bit(value_1, true), 2); // value_1 should have 2 set bits
+  TEST_EQU(count_u8bit(value_1, false), 6); // value_1 should have 6 unset bits
 
 TEST_EXIT(true);

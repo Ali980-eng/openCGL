@@ -169,19 +169,15 @@
     static size_t count_substr(const char * strInput, const char * substrInput)
     {
         size_t count = 0;
-        size_t index = 0;
         size_t substrInput_len = length(substrInput);
-        while (strInput[index] != '\0')
+        if (strInput == NULL || substrInput == NULL || substrInput_len == 0)
+            return 0;
+
+        const char *match = strstr(strInput, substrInput);
+        while (match != NULL)
         {
-            if (compare(strInput + index, substrInput))
-            {
-                count++;
-                index += substrInput_len; // Move past the found substrInputing
-            }
-            else
-            {
-                index++;
-            }
+            count++;
+            match = strstr(match + substrInput_len, substrInput);
         }
         return count;
     }

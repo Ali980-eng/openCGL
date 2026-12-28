@@ -1,22 +1,21 @@
 /** @file dynamic.h
  *  @brief cdynamic struct and related functions for dynamic typing.
  * @details This module defines the cdynamic struct, which can hold a value of various types
- * along with a type tag.  It provides initialization functions for different types, as well as
- * casting and conversion utilities.  Users must call cdynamic_init() before using a cdynamic
- * instance to ensure it is in a valid state.
+ * along with a type tag. It provides constructors, casting and conversion utilities.
  * @author Ali Lafi
  * @date 2024-06
  */
 
-#include <stdexcept>
 #include <stdbool.h>
 #include <limits.h>
 #include <stdint.h>
+#include <stdio.h>
 
 #ifndef OPENCGL___DDT_DYNAMIC_H
 #define OPENCGL___DDT_DYNAMIC_H
 
-    const uint8_t 
+    enum
+    {
         dyn_enum_null = 0,
         dyn_enum_bool = 1,
         dyn_enum_char = 2,
@@ -24,7 +23,8 @@
         dyn_enum_int = 4,
         dyn_enum_float = 5,
         dyn_enum_long = 6,
-        dyn_enum_double = 7;
+        dyn_enum_double = 7
+    };
 
     typedef struct cdynamic
     {
@@ -32,6 +32,11 @@
         double value;
     }
     cdynamic;
+
+    static inline bool cdynamic_value_fits_long(double value)
+    {
+        return value >= (double)LONG_MIN && value < -(double)LONG_MIN;
+    }
 
     static inline cdynamic cdynamic_new()
     {
@@ -101,6 +106,18 @@
     {
         cdynamic obj;
         obj.id = dyn_enum_int;
+        obj.value = (double)value;
+        return obj;
+    }
+
+    /**
+     * @brief Initialize cdynamic from a long integer.
+     * @param value Long integer value.
+     */
+    static inline cdynamic cdynamic_long(long value)
+    {
+        cdynamic obj;
+        obj.id = dyn_enum_long;
         obj.value = (double)value;
         return obj;
     }
@@ -182,8 +199,8 @@
         case dyn_enum_char:
         case dyn_enum_short:
         case dyn_enum_int:
-        case dyn_enum_float:
         case dyn_enum_long:
+        case dyn_enum_float:
         case dyn_enum_double:
             return self.value != 0.0;
         default:
@@ -202,10 +219,10 @@
             return self.value;
         case dyn_enum_short:
         case dyn_enum_int:
-        case dyn_enum_float:
         case dyn_enum_long:
+        case dyn_enum_float:
         case dyn_enum_double:
-            if (self.value > (double)'~' || self.value < (double)'\0')
+            if (!(self.value >= (double)'\0' && self.value <= (double)'~'))
             {
                 printf("out of range error: the value is out of the range of ascii table.\n");
                 return '~';
@@ -229,7 +246,7 @@
         case dyn_enum_float:
         case dyn_enum_long:
         case dyn_enum_double:
-            if (self.value > SHRT_MAX || self.value < SHRT_MIN)
+            if (!(self.value >= (double)SHRT_MIN && self.value <= (double)SHRT_MAX))
             {
                 printf("out of range error: the value is out of range of the type short.\n");
                 return (short)0;
@@ -250,10 +267,10 @@
         case dyn_enum_char:
         case dyn_enum_short:
         case dyn_enum_int:
-        case dyn_enum_float:
         case dyn_enum_long:
+        case dyn_enum_float:
         case dyn_enum_double:
-            if (self.value > INT_MAX || self.value < INT_MIN)
+            if (!(self.value >= (double)INT_MIN && self.value <= (double)INT_MAX))
             {
                 printf("out of range error: the value is out of range of the type int.\n");
                 return (int)0;
@@ -261,6 +278,30 @@
             return (int)self.value;
         default:
             printf("run time error: Invalid dynamic type for cast_int");
+            return 0;
+        }
+    }
+
+    static inline long cdynamic_get_long(cdynamic self)
+    {
+        switch (self.id)
+        {
+        case dyn_enum_bool:
+        case dyn_enum_char:
+        case dyn_enum_short:
+        case dyn_enum_int:
+        case dyn_enum_long:
+        case dyn_enum_float:
+        case dyn_enum_double:
+            if (!cdynamic_value_fits_long(self.value))
+            {
+                printf("out of range error: the value is out of range of the type long.\n");
+                return 0L;
+            }
+            return (long)self.value;
+        default:
+            printf("run time error: Invalid dynamic type for cast_long");
+            return 0L;
         }
     }
 
@@ -273,8 +314,8 @@
         case dyn_enum_char:
         case dyn_enum_short:
         case dyn_enum_int:
-        case dyn_enum_float:
         case dyn_enum_long:
+        case dyn_enum_float:
         case dyn_enum_double:
             return (float)(self.value);
         default:
@@ -292,12 +333,13 @@
         case dyn_enum_char:
         case dyn_enum_short:
         case dyn_enum_int:
-        case dyn_enum_float:
         case dyn_enum_long:
+        case dyn_enum_float:
         case dyn_enum_double:
             return self.value;
         default:
             printf("run time error: Invalid dynamic type for cast_double");
+            return 0.0;
         }
     }
 
@@ -316,7 +358,7 @@
         {
             return self;
         }
-        if (self.value > '~' || self.value < '\0')
+        if (!(self.value >= (double)'\0' && self.value <= (double)'~'))
         {
             printf("out of range error: the value is out of range of the type char.\n");
             return cdynamic_new();
@@ -330,7 +372,7 @@
         {
             return self;
         }
-        if (self.value > SHRT_MAX || self.value < SHRT_MIN)
+        if (!(self.value >= (double)SHRT_MIN && self.value <= (double)SHRT_MAX))
         {
             printf("out of range error: the value is out of range of the type short.\n");
             return cdynamic_new();
@@ -344,12 +386,26 @@
         {
             return self;
         }
-        if (self.value > INT_MAX || self.value < INT_MIN)
+        if (!(self.value >= (double)INT_MIN && self.value <= (double)INT_MAX))
         {
             printf("out of range error: the value is out of range of the type int.\n");
             return cdynamic_new();
         }
         return cdynamic_int(self.value);
+    }
+
+    static inline cdynamic cdynamic_cast2long(cdynamic self)
+    {
+        if (self.id == dyn_enum_long)
+        {
+            return self;
+        }
+        if (!cdynamic_value_fits_long(self.value))
+        {
+            printf("out of range error: the value is out of range of the type long.\n");
+            return cdynamic_new();
+        }
+        return cdynamic_long((long)self.value);
     }
 
     static inline cdynamic cdynamic_cast2float(cdynamic self)
@@ -374,11 +430,10 @@
      * @brief Convert the object to a specified target type.
      *
      * Performs the appropriate cast based on @p target_type and returns a new
-     * cdynamic with that type and value.  Throws if the target type is
-     * unsupported.
+     * cdynamic with that type and value. Unsupported target types return null.
      *
      * @param self        Source object to convert.
-     * @param target_type Desired dynamic_index value.
+     * @param target_type Desired dynamic type tag.
      * @return New cdynamic holding the converted value.
      */
     static inline cdynamic cdynamic_convert_to(cdynamic self, uint8_t target_type)
@@ -395,6 +450,8 @@
             return cdynamic_cast2short(self);
         case dyn_enum_int:
             return cdynamic_cast2int(self);
+        case dyn_enum_long:
+            return cdynamic_cast2long(self);
         case dyn_enum_float:
             return cdynamic_cast2float(self);
         case dyn_enum_double:

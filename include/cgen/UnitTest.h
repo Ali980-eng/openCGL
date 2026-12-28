@@ -183,7 +183,8 @@
         }
         if (details)
             print_test_float(real, expected, seplen, sepch, resolution);
-        return 100 * (fabs(expected - real) / fabs(expected)) <= resolution;
+        return real == expected ||
+            (expected != 0.0f && 100 * (fabs(expected - real) / fabs(expected)) <= resolution);
     }
 
     /**
@@ -205,7 +206,8 @@
         }
         if (details)
             print_test_double(real, expected, seplen, sepch, resolution);
-        return 100 * (fabs(expected - real) / fabs(expected)) <= resolution;
+        return real == expected ||
+            (expected != 0.0 && 100 * (fabs(expected - real) / fabs(expected)) <= resolution);
     }
 
     /**
@@ -287,7 +289,9 @@
             resolution = 0.01f;
         }
         CTEST newVal;
-        return ctest_new(newVal, name, description, 100 * (fabs(expected - real) / fabs(expected)) <= resolution);
+        return ctest_new(newVal, name, description,
+            real == expected ||
+                (expected != 0.0f && 100 * (fabs(expected - real) / fabs(expected)) <= resolution));
     }
 
     static inline CTEST ctest_double(double real, double expected, double resolution, char* name, char* description)
@@ -298,7 +302,9 @@
             resolution = 0.01;
         }
         CTEST newVal;
-        return ctest_new(newVal, name, description, 100 * (fabs(expected - real) / fabs(expected)) <= resolution);
+        return ctest_new(newVal, name, description,
+            real == expected ||
+                (expected != 0.0 && 100 * (fabs(expected - real) / fabs(expected)) <= resolution));
     }
 
     static CTEST string_ctest(const char* real, const char* expected, char* name, char* description)

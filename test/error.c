@@ -1,7 +1,7 @@
-#include "cformat.h"
+#include "cformat/test.h"
 #include "cgen/error.h"
 
-TEST_MAIN(cgen: error);
+TEST_MAIN(cgen_error);
 
     // Test 1: error_init() - Initialize error with default values
     cerror err1 = error_init();
@@ -14,7 +14,7 @@ TEST_MAIN(cgen: error);
     // Test 2: error_indexing() - Create wrong indexing error
     cerror err_index = error_indexing("Array out of bounds");
     TEST_EQU(err_index.name != NULL, true); // name should not be NULL
-    TEST_EQU(strcmp(err_index.name, "Wrong Indexing"), 0); // name should be "Wrong Indexing"
+    TEST_EQU(strcmp(err_index.name, "Indexing Error"), 0); // verify error name
     TEST_EQU(err_index.description != NULL, true); // description should not be NULL
     TEST_EQU(strcmp(err_index.description, "Array out of bounds"), 0); // verify description
     TEST_EQU(err_index.file != NULL, true); // file should be set
@@ -24,14 +24,14 @@ TEST_MAIN(cgen: error);
     // Test 3: error_declaration() - Create wrong declaration error
     cerror err_decl = error_declaration("Invalid variable type");
     TEST_EQU(err_decl.name != NULL, true); // name should not be NULL
-    TEST_EQU(strcmp(err_decl.name, "Wrong declaration"), 0); // verify name
+    TEST_EQU(strcmp(err_decl.name, "Declaration Error"), 0); // verify name
     TEST_EQU(err_decl.description != NULL, true); // description should not be NULL
     TEST_EQU(strcmp(err_decl.description, "Invalid variable type"), 0); // verify description
     
     // Test 4: error_construction() - Create wrong construction error
     cerror err_cons = error_construction("Struct member missing");
     TEST_EQU(err_cons.name != NULL, true); // name should not be NULL
-    TEST_EQU(strcmp(err_cons.name, "Wrong Construction"), 0); // verify name
+    TEST_EQU(strcmp(err_cons.name, "Construction Error"), 0); // verify name
     TEST_EQU(err_cons.description != NULL, true); // description should not be NULL
     
     // Test 5: error_bad_input() - Create bad input error

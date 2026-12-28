@@ -113,6 +113,15 @@ gcc -std=c11 -Iinclude example/UnitTest.c -o UnitTestExample
 
 The exact source and include requirements vary between standard-C and GNU-oriented variants, so compile the matching files together and use `-DOPENCF_FOR_GNU` consistently for GNU variants.
 
+The test suite uses `cformat/test.h` from the neighboring [openCF](https://github.com/Ali980-eng/openCF) project. With GCC, G++, and make installed, run:
+
+```bash
+make test
+make libraries
+```
+
+By default, the Makefile expects openCF at `../openCF`. Set `OPENCF_INCLUDE` to its `include` directory if it is elsewhere. The `static` and `shared` targets build `lib/libopenCGL.a` and a platform-specific shared library.
+
 ## Contributing
 
 Contributions are welcome. When changing a public API:

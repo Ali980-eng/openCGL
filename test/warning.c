@@ -1,7 +1,7 @@
-#include "cformat.h"
+#include "cformat/test.h"
 #include "cgen/warning.h"
 
-TEST_MAIN(cgen: warning);
+TEST_MAIN(cgen_warning);
 
     // Reset counter for consistent testing
     cwarningCounter = 0;

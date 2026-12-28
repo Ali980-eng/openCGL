@@ -1,4 +1,4 @@
-#include "cformat.h"
+#include "cformat/test.h"
 #include "cgen/UnitTest.h"
 
 /**
@@ -9,7 +9,7 @@
  *          float, double, and string testing.
  */
 
-TEST_MAIN(cgen: UnitTest);
+TEST_MAIN(cgen_UnitTest);
     
     // ==================== CTEST OBJECT CREATION AND MANAGEMENT ====================
     
@@ -21,7 +21,7 @@ TEST_MAIN(cgen: UnitTest);
     
     CTEST test_bool_2 = ctest_new(test_bool_2, "Boolean Test 2", "Testing false value", false);
     TEST_EQU(test_bool_2.result, false);
-    TEST_EQU(get_result(test_bool_2), false);
+    TEST_EQU(ctest_get_result(test_bool_2), false);
     
     // Test creating CTEST with NULL name and description
     CTEST test_null = ctest_new(test_null, NULL, NULL, true);
@@ -166,7 +166,7 @@ TEST_MAIN(cgen: UnitTest);
     bool double_result_4 = basic_test_double(100.05, 100.0, false, 20, '-', 0.5);
     TEST_EQU(double_result_4, true);
     
-    bool double_result_5 = basic_test_double(100.1, 100.0, false, 20, '-', 0.5);
+    bool double_result_5 = basic_test_double(100.6, 100.0, false, 20, '-', 0.5);
     TEST_EQU(double_result_5, false);
 
     // Test double with high resolution warning
@@ -245,7 +245,7 @@ TEST_MAIN(cgen: UnitTest);
     CTEST ctest_float_1 = ctest_float(3.14f, 3.14f, 0.01f, "Float Test Pass", "Comparing identical floats");
     TEST_EQU(ctest_float_1.result, true);
     
-    CTEST ctest_float_2 = ctest_float(1.5f, 1.6f, 0.5f, "Float Test Pass Tolerance", "Comparing floats within tolerance");
+    CTEST ctest_float_2 = ctest_float(1.5f, 1.506f, 0.5f, "Float Test Pass Tolerance", "Comparing floats within 0.5 percent");
     TEST_EQU(ctest_float_2.result, true);
     
     CTEST ctest_float_3 = ctest_float(1.0f, 2.0f, 0.01f, "Float Test Fail", "Comparing very different floats");
@@ -291,17 +291,17 @@ TEST_MAIN(cgen: UnitTest);
     // ==================== GET_RESULT FUNCTION TESTS ====================
     
     CTEST test_result_1 = ctest_new(test_result_1, "Result Test 1", "Testing get_result", true);
-    TEST_EQU(get_result(test_result_1), true);
+    TEST_EQU(ctest_get_result(test_result_1), true);
     
     CTEST test_result_2 = ctest_new(test_result_2, "Result Test 2", "Testing get_result", false);
-    TEST_EQU(get_result(test_result_2), false);
+    TEST_EQU(ctest_get_result(test_result_2), false);
     
     // ==================== PRINT TEST FUNCTION (Functional Test) ====================
     
     // Note: printTest writes to console but we verify it doesn't crash
     CTEST test_print = ctest_new(test_print, "Print Test", "Testing printTest function", true);
-    printTest(test_print);  // Should print without crashing
-    TEST_0(test_print.name != NULL);
+    ctest_print(test_print);  // Should print without crashing
+    TEST_EQU(test_print.name != NULL, true);
     
     // ==================== EDGE CASES AND SPECIAL VALUES ====================
     
